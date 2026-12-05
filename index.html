@@ -74,7 +74,6 @@ button.pen{font:inherit;font-size:21px;color:var(--ink);background:transparent;b
 button.pen::before{content:"";position:absolute;inset:0;border:2.2px solid var(--ink);border-radius:12px 7px 13px 8px/8px 12px 7px 13px;filter:url(#wob2)}
 button.pen:hover::before,button.pen:focus-visible::before{background:repeating-linear-gradient(115deg,rgba(28,63,209,.2) 0 2px,transparent 2px 6px)}
 button.pen:disabled{opacity:.55;cursor:wait}
-#lookup-status{min-height:1.3em;font-size:18px}
 .note{font-size:17px;opacity:.85;margin-top:10px}
 .foot{margin-top:34px;font-size:26px;transform:rotate(-2deg);display:flex;align-items:center;gap:10px}
 .doodle{display:block}
@@ -139,11 +138,7 @@ button.pen:disabled{opacity:.55;cursor:wait}
         <div><dt>Timezone</dt><dd id="timezone">Unavailable</dd></div>
         <div><dt>Language</dt><dd id="language">Unavailable</dd></div>
         <div><dt>Viewport</dt><dd id="viewport">Unavailable</dd></div>
-        <div><dt>Country (approximate)</dt><dd id="country" aria-live="polite">Not looked up</dd></div>
       </dl>
-      <button id="lookup-country" class="pen" type="button">Look up my country ↗</button>
-      <p id="lookup-status" role="status"></p>
-      <p class="note">These details stay in your browser. Country lookup is optional: clicking sends your IP address to <a href="https://country.is/">country.is</a>. VPNs can change the result. No precise location, cookies, analytics, or saved visitor profiles on this site.</p>
       <noscript><p class="note">Enable JavaScript to see your browser details. Projects work without it.</p></noscript>
     </section>
     <div class="foot"><span>Jeffrin James</span><svg width="70" height="22" viewBox="0 0 70 22" aria-hidden="true"><path d="M2 12 C15 4,28 18,42 10 S60 8,66 11 M58 4 L67 11 L57 18" fill="none" stroke="#1c3fd1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -180,27 +175,6 @@ button.pen:disabled{opacity:.55;cursor:wait}
   const viewport = () => set('viewport', `${window.innerWidth} × ${window.innerHeight} CSS px`);
   viewport();
   window.addEventListener('resize', viewport, { passive: true });
-  const button = document.getElementById('lookup-country');
-  button.addEventListener('click', async () => {
-    button.disabled = true;
-    set('lookup-status', 'Looking up approximate country...');
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    try {
-      const response = await fetch('https://api.country.is/', { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
-      if (!response.ok) throw new Error('Lookup failed');
-      const data = await response.json();
-      if (typeof data.country !== 'string' || !/^[A-Z]{2}$/.test(data.country)) throw new Error('No country');
-      let country = data.country;
-      try { country = new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' }).of(data.country) || data.country; } catch { /* ISO country code works everywhere. */ }
-      set('country', `${country} (${data.country})`);
-      set('lookup-status', 'IP-based estimate. No precise location requested.');
-      button.textContent = 'Refresh my country ↗';
-    } catch {
-      set('country', 'Unavailable');
-      set('lookup-status', 'Lookup unavailable. You can try again.');
-    } finally { clearTimeout(timer); button.disabled = false; }
-  });
 })();
 
 
