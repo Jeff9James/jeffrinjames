@@ -59,16 +59,6 @@ h2.sec svg{position:absolute;left:-6px;bottom:-12px;width:calc(100% + 16px);heig
 .project p{margin:3px 0}
 .stamp{display:inline-block;position:relative;margin-top:8px;padding:2px 12px;font-size:17px;letter-spacing:1px;text-transform:uppercase;transform:rotate(-2deg)}
 .stamp::before{content:"";position:absolute;inset:0;border:1.8px solid var(--ink);border-radius:20px/14px;filter:url(#wob2)}
-.visitor{margin-top:60px;transform:rotate(-.4deg)}
-.visitor h2{margin:0 0 4px;font-weight:400;font-size:38px;line-height:1}
-.visitor p{margin:4px 0}
-dl.grid{margin:12px 0;display:grid;gap:2px}
-dl.grid div{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:5px 0;background:linear-gradient(90deg,var(--ink) 0 40%,transparent 40% 100%) bottom/10px 1.5px repeat-x;border:0;background:radial-gradient(circle,var(--ink2) 0 .9px,transparent 1.2px) bottom left/7px 3px repeat-x}
-dl.grid dt{opacity:.85;font-size:19px}dl.grid dd{margin:0;font-size:22px;text-align:right}
-button.pen{font:inherit;font-size:21px;color:var(--ink);background:transparent;border:0;position:relative;padding:5px 16px;margin-top:6px;cursor:pointer;transform:rotate(-1deg)}
-button.pen::before{content:"";position:absolute;inset:0;border:2.2px solid var(--ink);border-radius:12px 7px 13px 8px/8px 12px 7px 13px;filter:url(#wob2)}
-button.pen:hover::before,button.pen:focus-visible::before{background:repeating-linear-gradient(115deg,rgba(28,63,209,.2) 0 2px,transparent 2px 6px)}
-button.pen:disabled{opacity:.55;cursor:wait}
 .note{font-size:17px;opacity:.85;margin-top:10px}
 .doodle{display:block}
 .star{position:absolute;right:-6px;top:-30px;width:46px;height:46px;transform:rotate(12deg)}
@@ -121,20 +111,6 @@ button.pen:disabled{opacity:.55;cursor:wait}
     </ul>
   </section>
 
-  <footer>
-    <section class="visitor frame two" aria-labelledby="vh">
-      <h2 id="vh">Hi Alien! ✳</h2>
-      <p>Here's some nice-to-know about yourself:</p>
-      <dl class="grid">
-        <div><dt>Operating system (estimate)</dt><dd id="os">Unknown</dd></div>
-        <div><dt>Device (estimate)</dt><dd id="device">Unknown</dd></div>
-        <div><dt>Timezone</dt><dd id="timezone">Unavailable</dd></div>
-        <div><dt>Language</dt><dd id="language">Unavailable</dd></div>
-        <div><dt>Viewport</dt><dd id="viewport">Unavailable</dd></div>
-      </dl>
-      <noscript><p class="note">Enable JavaScript to see your browser details. Projects work without it.</p></noscript>
-    </section>
-  </footer>
 </main>
 <script>
 
