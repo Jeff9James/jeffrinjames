@@ -45,6 +45,9 @@ h1.name{margin:0;font-weight:400;font-size:clamp(46px,13vw,76px);line-height:.95
 .sub{margin:6px 0 0;font-size:23px}
 .age{margin:0;font-size:24px;line-height:1.4}
 .age .ms{display:inline-block;padding:0 6px;font-size:1.25em;background:linear-gradient(transparent 62%,rgba(28,63,209,.22) 62%);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.age .ms .d{display:inline-block;width:.62em;text-align:center}
+.age .ms .cm{width:.3em}
+.age .ms{white-space:nowrap}
 .age .yrs{border-bottom:2px wavy var(--ink);text-decoration:none}
 .life{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;font-size:19px}
 .bar{position:relative;flex:1 1 160px;height:20px;max-width:340px}
@@ -151,7 +154,14 @@ button.pen:disabled{opacity:.55;cursor:wait}
 (() => {
   const born = Date.UTC(2010, 5, 9, 4, 30, 0);
   const msEl = document.getElementById('age-ms'), yrEl = document.getElementById('age-years');
-  const tick = () => { const ms = Date.now() - born; msEl.textContent = ms.toLocaleString('en-US'); yrEl.textContent = (ms / (365.2425 * 864e5)).toFixed(2); requestAnimationFrame(tick); };
+  const cells = [];
+  const tick = () => {
+    const str = (Date.now() - born).toLocaleString('en-US'), y = ((Date.now() - born) / (365.2425 * 864e5)).toFixed(2);
+    if (cells.length !== str.length) { msEl.textContent = ''; cells.length = 0; for (let i = 0; i < str.length; i++) { const c = document.createElement('span'); c.className = 'd'; msEl.appendChild(c); cells.push(c); } }
+    for (let i = 0; i < str.length; i++) { const ch = str[i]; if (cells[i].textContent !== ch) { cells[i].textContent = ch; cells[i].className = ch === ',' ? 'd cm' : 'd'; } }
+    if (yrEl.textContent !== y) yrEl.textContent = y;
+    requestAnimationFrame(tick);
+  };
   tick();
   const set = (id, value) => { document.getElementById(id).textContent = value; };
   const ua = navigator.userAgent;
